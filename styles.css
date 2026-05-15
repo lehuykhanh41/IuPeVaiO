@@ -1,0 +1,84 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffb6c1;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 5vw;
+}
+
+/* Dòng chữ lớn responsive */
+h1 {
+  font-size: 8vw; /* co giãn trên màn hình nhỏ */
+  color: #fff;
+  text-shadow: 2px 2px 6px #ff69b4;
+  margin-bottom: 3vh;
+}
+
+/* Nút bấm to và touch-friendly */
+button {
+  padding: 15px 40px;
+  font-size: 5vw; /* responsive cho mobile */
+  border: none;
+  border-radius: 50px;
+  background-color: #ff69b4;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+  min-width: 120px; /* đảm bảo đủ bấm */
+}
+
+button:active {
+  transform: scale(1.05);
+}
+
+/* Trái tim bay */
+.heart {
+  position: absolute;
+  font-size: 6vw; /* vừa phải cho iPhone */
+  color: #ff1493;
+  pointer-events: none;
+  animation: flyUp 1.5s ease-out forwards;
+  z-index: 5;
+}
+
+@keyframes flyUp {
+  0% {
+    opacity: 1;
+    transform: translate(0,0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), -120px) scale(1.3) rotate(var(--r));
+  }
+}
+
+/* Floating hearts nền nhẹ nhàng */
+.floating-hearts span {
+  position: absolute;
+  color: #ff69b4;
+  font-size: calc(2vw + 8px);
+  animation: floatUp linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
